@@ -61,6 +61,8 @@ jobs:
         with:
           ref: ${{ github.event.workflow_run.head_sha }}
           repository: ${{ github.event.workflow_run.head_repository.full_name }}
+          # Unsafe on purpose: this is the setup the December 2026 attacks abused.
+          allow-unsafe-pr-checkout: true
           persist-credentials: false
       - run: npm run build
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
